@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RecitHub | Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff, #bfdbfe);
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 35px;
+            background: #ffffff;
+            border-radius: 22px;
+            border: 1px solid #ffffff;
+            box-shadow: 0 15px 45px rgba(30, 64, 175, 0.13);
+            animation: fadeIn 0.6s ease;
+        }
+
+        /* Logo */
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #eff6ff, #dbeafe);
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+            transition: 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-5px);
+        }
+
+        .logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1e3a8a;
+            font-size: 31px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .header h1 span {
+            color: #2563eb;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Password */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 7px;
+            display: none;
+        }
+
+        /* Button */
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.20);
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 9px 20px rgba(37, 99, 235, 0.28);
+        }
+
+        /* Login Link */
+        .login-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .login-text a {
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 32px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <!-- RecitHub Logo -->
+        <div class="logo">
+
+            <svg viewBox="0 0 120 120"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+                    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#38BDF8"/>
+                        <stop offset="100%" stop-color="#1D4ED8"/>
+                    </linearGradient>
+                </defs>
+
+                <path d="M12 55 Q35 45 60 65 Q85 45 108 55
+                         L108 101 Q83 90 60 109 Q37 90 12 101 Z"
+                      fill="url(#blue)"/>
+
+                <path d="M60 65 V108"
+                      stroke="white" stroke-width="3"/>
+
+                <path d="M22 66 Q42 62 52 76
+                         M22 79 Q42 75 52 89
+                         M98 66 Q78 62 68 76
+                         M98 79 Q78 75 68 89"
+                      fill="none" stroke="white"
+                      stroke-width="2.5" stroke-linecap="round"/>
+
+                <path d="M60 5 L111 26 L60 48 L9 26 Z"
+                      fill="#1D4ED8"/>
+
+                <path d="M25 34 V44 Q60 65 95 44 V34"
+                      fill="#2563EB"/>
+
+                <path d="M108 27 V48"
+                      stroke="#F59E0B" stroke-width="3.5"/>
+
+                <circle cx="108" cy="52" r="4"
+                        fill="#F59E0B"/>
+
+                <rect x="51" y="25" width="18" height="43"
+                      rx="9" fill="white"/>
+
+                <path d="M43 48 V53 Q43 76 60 76
+                         Q77 76 77 53 V48"
+                      fill="none" stroke="#1E40AF"
+                      stroke-width="4" stroke-linecap="round"/>
+
+                <path d="M60 76 V85 M50 85 H70"
+                      stroke="#1E40AF" stroke-width="4"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Recit<span>Hub</span></h1>
+            <p>Create your student account</p>
+        </div>
+
+        <!-- Registration Form -->
+        <form action="register.php" method="POST"
+              onsubmit="return validatePassword()">
+
+            <!-- Student ID -->
+            <div class="form-group">
+                <label for="student_id">Student ID</label>
+
+                <input
+                    type="text"
+                    id="student_id"
+                    name="student_id"
+                    placeholder="Enter your student ID"
+                    required>
+            </div>
+
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="first_name">First Name</label>
+
+                <input
+                    type="text"
+                    id="first_name"
+                    name="first_name"
+                    placeholder="Enter your first name"
+                    autocomplete="given-name"
+                    required>
+            </div>
+
+            <!-- Middle Name -->
+            <div class="form-group">
+                <label for="middle_name">Middle Name</label>
+
+                <input
+                    type="text"
+                    id="middle_name"
+                    name="middle_name"
+                    placeholder="Enter your middle name"
+                    autocomplete="additional-name">
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="last_name">Last Name</label>
+
+                <input
+                    type="text"
+                    id="last_name"
+                    name="last_name"
+                    placeholder="Enter your last name"
+                    autocomplete="family-name"
+                    required>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create your password"
+                        autocomplete="new-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword('confirm_password', this)">
+                        Show
+                    </button>
+                </div>
+
+                <p class="error-message" id="password-error">
+                    Passwords do not match. Please try again.
+                </p>
+            </div>
+
+            <!-- Register Button -->
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <!-- Login Link -->
+        <div class="login-text">
+            Already have an student account?
+            <a href="login.html">Login as Student</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © 2026 RecitHub. All rights reserved.
+        </div>
+
+    </div>
+
+    <script>
+
+        // Show / Hide Password
+        function togglePassword(id, button) {
+
+            const password = document.getElementById(id);
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+
+        }
+
+        // Validate Password
+        function validatePassword() {
+
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm_password").value;
+            const error = document.getElementById("password-error");
+
+            if (password !== confirmPassword) {
+
+                error.style.display = "block";
+
+                document.getElementById("confirm_password").focus();
+
+                return false;
+            }
+
+            error.style.display = "none";
+
+            return true;
+        }
+
+    </script>
+
+</body>
+</html>
