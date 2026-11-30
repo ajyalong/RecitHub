@@ -62,7 +62,9 @@ body{
 }
 
 .menu a{
-    display:block;
+    display:flex;
+    align-items:center;
+    gap:10px;
     text-decoration:none;
     color:#e2e8f0;
     padding:14px 15px;
@@ -75,6 +77,29 @@ body{
 .menu a:hover,
 .menu a.active{
     background:#2563eb;
+    color:white;
+}
+
+/* ================= NEW SIDEBAR ICONS ================= */
+
+.menu-icon{
+    width:20px;
+    height:20px;
+    min-width:20px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#dbeafe;
+}
+
+.menu-icon svg{
+    width:20px;
+    height:20px;
+    display:block;
+}
+
+.menu a:hover .menu-icon,
+.menu a.active .menu-icon{
     color:white;
 }
 
@@ -375,54 +400,43 @@ body{
 
 /* ================= JOIN CLASS ================= */
 
-.join-box{
-    max-width:600px;
-    margin:auto;
+.join-box input {
+    width: 100%;
+    padding: 14px 15px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(30, 58, 138, 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.join-box label{
-    display:block;
-    font-size:13px;
-    color:#334155;
-    font-weight:600;
-    margin-bottom:8px;
+/* Placeholder text */
+.join-box input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
 }
 
-.join-box input{
-    width:100%;
-    padding:13px;
-    border:1px solid #cbd5e1;
-    border-radius:8px;
-    outline:none;
-    font-size:14px;
-    margin-bottom:12px;
+/* When the user clicks the input */
+.join-box input:focus {
+    background: #ffffff;
+    color: #1e293b;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-.join-box input:focus{
-    border-color:#2563eb;
-    box-shadow:0 0 0 3px rgba(37,99,235,.1);
-}
-
-.join-result{
-    margin-top:20px;
-    display:none;
-    padding:15px;
-    border-radius:9px;
-    font-size:13px;
-}
-
-.success{
-    display:block;
-    background:#dcfce7;
-    color:#166534;
-    border:1px solid #86efac;
-}
-
-.error{
-    display:block;
-    background:#fee2e2;
-    color:#991b1b;
-    border:1px solid #fca5a5;
+/* Prevent browser dark-mode styling */
+.join-box input:-webkit-autofill,
+.join-box input:-webkit-autofill:hover,
+.join-box input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #1e293b;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    box-shadow: 0 0 0 1000px #ffffff inset;
+    transition: background-color 5000s ease-in-out 0s;
 }
 
 /* ================= CLASS CARD ================= */
@@ -570,10 +584,12 @@ body{
         font-size:0;
         text-align:center;
         padding:15px 5px;
+        justify-content:center;
     }
 
-    .menu a::first-letter{
-        font-size:18px;
+    .menu-icon{
+        width:20px;
+        height:20px;
     }
 
     .main{
@@ -695,28 +711,218 @@ body{
 
     <div class="menu">
 
+        <!-- DASHBOARD -->
         <a href="#" class="active" data-page="dashboard">
-            🏠 Dashboard
+
+            <span class="menu-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <rect x="3" y="3" width="7" height="7"
+                          rx="1.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"/>
+
+                    <rect x="14" y="3" width="7" height="7"
+                          rx="1.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"/>
+
+                    <rect x="3" y="14" width="7" height="7"
+                          rx="1.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"/>
+
+                    <rect x="14" y="14" width="7" height="7"
+                          rx="1.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"/>
+
+                </svg>
+            </span>
+
+            Dashboard
+
         </a>
 
+
+        <!-- JOIN CLASS -->
         <a href="#" data-page="join">
-            ➕ Join Class
+
+            <span class="menu-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <circle cx="12" cy="12" r="9"
+                            stroke="currentColor"
+                            stroke-width="1.8"/>
+
+                    <path d="M12 8V16"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <path d="M8 12H16"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                </svg>
+            </span>
+
+            Join Class
+
         </a>
 
+
+        <!-- MY CLASSES -->
         <a href="#" data-page="classes">
-            📚 My Classes
+
+            <span class="menu-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M4 6.5C4 5.67 4.67 5 5.5 5H10L12 7H18.5C19.33 7 20 7.67 20 8.5V17.5C20 18.33 19.33 19 18.5 19H5.5C4.67 19 4 18.33 4 17.5V6.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linejoin="round"/>
+
+                    <path
+                        d="M4.5 9H19.5"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M8 12H16"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M8 15H13"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"/>
+
+                </svg>
+            </span>
+
+            My Classes
+
         </a>
 
+
+        <!-- MY RECORDS -->
         <a href="#" data-page="records">
-            📊 My Records
+
+            <span class="menu-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <rect x="4" y="3" width="16" height="18"
+                          rx="2"
+                          stroke="currentColor"
+                          stroke-width="1.8"/>
+
+                    <path
+                        d="M8 8H16"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M8 12H16"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M8 16H13"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"/>
+
+                    <circle
+                        cx="17"
+                        cy="16"
+                        r="2"
+                        fill="currentColor"/>
+
+                </svg>
+            </span>
+
+            My Records
+
         </a>
 
+
+        <!-- PROFILE -->
         <a href="#" data-page="profile">
-            👤 Profile
+
+            <span class="menu-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="3.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"/>
+
+                    <path
+                        d="M5 20C5.8 16.5 8.1 14.5 12 14.5C15.9 14.5 18.2 16.5 19 20"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"/>
+
+                </svg>
+            </span>
+
+            Profile
+
         </a>
 
+
+        <!-- LOGOUT -->
         <a href="#" class="logout" id="logout">
-            🚪 Logout
+
+            <span class="menu-icon">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M10 5H6.5C5.67 5 5 5.67 5 6.5V17.5C5 18.33 5.67 19 6.5 19H10"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M13 8L17 12L13 16"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+
+                    <path
+                        d="M9 12H17"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"/>
+
+                </svg>
+            </span>
+
+            Logout
+
         </a>
 
     </div>
@@ -1035,33 +1241,28 @@ body{
 
             <div class="join-box">
 
-                <label for="classCode">
-                    Class Code
-                </label>
+    <label for="classCode">
+        Class Code
+    </label>
 
-                <input
-                    type="text"
-                    id="classCode"
-                    placeholder="Enter class code"
-                    maxlength="20">
+    <input
+        type="text"
+        id="classCode"
+        placeholder="Enter class code"
+        maxlength="20">
 
-                <button
-                    class="small-btn"
-                    id="joinClassBtn">
+    <button
+        class="small-btn"
+        id="joinClassBtn">
+        Submit
+    </button>
 
-                    Submit
+    <div
+        id="joinResult"
+        class="join-result">
+    </div>
 
-                </button>
-
-
-                <div
-                    id="joinResult"
-                    class="join-result">
-                </div>
-
-            </div>
-
-        </div>
+</div>
 
     </section>
 
